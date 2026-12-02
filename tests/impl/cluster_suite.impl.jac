@@ -178,6 +178,28 @@ impl Tunnel.call(function: str, args: dict[str, any]) -> str {
     }
 }
 
+impl Tunnel.ask(method: str, path: str, body: dict[str, any] | None, token: str) -> str {
+    heads: dict[str, str] = {"Content-Type": "application/json"};
+    if token != "" {
+        heads["Authorization"] = "Bearer " + token;
+    }
+    request = urllib.request.Request(
+        f"http://127.0.0.1:{self.port}{path}",
+        data=json.dumps(body).encode("utf-8") if body is not None else None,
+        headers=heads,
+        method=method,
+    );
+    try {
+        with urllib.request.urlopen(request, timeout=30.0) as got {
+            return str(got.status) + " " + got.read().decode("utf-8");
+        }
+    } except urllib.error.HTTPError as e {
+        return str(e.code) + " " + e.read().decode("utf-8", "replace");
+    } except OSError as e {
+        return "0 " + type(e).__name__;
+    }
+}
+
 impl Tunnel.follow(id: str) -> list[str] {
     replies: list[str] = [];
     began = time.time();

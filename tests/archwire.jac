@@ -1,7 +1,7 @@
 graph layers {
     layer base { harness; }
     layer parts { cluster_suite; }
-    layer suites { check_suite | break_suite; }
+    layer suites { check_suite | break_suite | place_suite; }
     layer top { main; }
 }
 
@@ -18,6 +18,9 @@ graph import {
     cluster_suite ++> main { cluster_tests }
     check_suite ++> main { check_tests }
     break_suite ++> main { break_tests }
+    harness ++> place_suite { Checks, Work, must, run, write_file }
+    cluster_suite ++> place_suite { Kube, Tunnel }
+    place_suite ++> main { place_tests }
 }
 
 graph spaces {

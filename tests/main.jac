@@ -3,10 +3,11 @@ import sys;
 
 with entry {
     asked = sys.argv[1:];
-    known = ["check", "cluster", "native", "cpython", "breaks"];
+    known = ["check", "cluster", "native", "cpython", "breaks", "place"];
     if len(asked) == 0 or not all([a in known for a in asked]) {
         sys.stderr.write(
-            "usage: neojac run kubetests -- check | cluster | native | cpython | breaks ...\n"
+            "usage: neojac run kubetests -- check | cluster | native | cpython | breaks | place "
+            "...\n",
         );
         sys.exit(2);
     }
@@ -38,6 +39,9 @@ with entry {
     }
     if len(hosts) > 0 {
         cluster_tests(w, checks, hosts, port);
+    }
+    if "place" in asked {
+        place_tests(w, checks, port + 70, needed("PGBIN"), needed("PGREPO"));
     }
     if "breaks" in asked {
         break_tests(w, checks, port + 50);

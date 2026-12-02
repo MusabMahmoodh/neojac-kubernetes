@@ -34,6 +34,7 @@ obj Tunnel {
 
     def open;
     def close;
+    def ask(method: str, path: str, body: dict[str, any] | None, token: str) -> str;
     def call(function: str, args: dict[str, any]) -> str;
     def follow(id: str) -> list[str];
 }
