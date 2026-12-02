@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="neojac-kubernetes: a neojac app as many pods, with jobs any pod can follow and scheduled functions that run once">
+  <style>
+    .bg{fill:#f6f8fb}.t{fill:#0f2a44}.s{fill:#3d5a76}.k{fill:#326ce5}.m{fill:#2bb3a3}.e{stroke:#326ce5;stroke-opacity:.35}.ring{stroke:#326ce5;fill:none}.w{fill:#ffffff}
+    @media (prefers-color-scheme: dark){.bg{fill:#0d1520}.t{fill:#e8f0f8}.s{fill:#9fb6cc}.k{fill:#5b8def}.e{stroke:#7fa7f0;stroke-opacity:.4}.ring{stroke:#7fa7f0}}
+    text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+  </style>
+  <rect class="bg" width="1200" height="320" rx="18"/>
+  <g stroke-width="2.5">
+    <line class="e" x1="905" y1="95" x2="1035" y2="95"/><line class="e" x1="905" y1="95" x2="840" y2="205"/>
+    <line class="e" x1="1035" y1="95" x2="1100" y2="205"/><line class="e" x1="840" y1="205" x2="970" y2="230"/>
+    <line class="e" x1="1100" y1="205" x2="970" y2="230"/><line class="e" x1="970" y1="230" x2="970" y2="150"/>
+  </g>
+  <g transform="translate(905,95)"><path class="k" d="M0-34L29-17L29 17L0 34L-29 17L-29-17Z"/><rect class="w" x="-12" y="-12" width="24" height="24" rx="4" fill-opacity=".9"/></g>
+  <g transform="translate(1035,95)"><path class="k" d="M0-30L26-15L26 15L0 30L-26 15L-26-15Z"/><rect class="w" x="-10" y="-10" width="20" height="20" rx="4" fill-opacity=".9"/></g>
+  <g transform="translate(840,205)"><path class="k" d="M0-28L24-14L24 14L0 28L-24 14L-24-14Z"/><rect class="w" x="-9" y="-9" width="18" height="18" rx="3" fill-opacity=".9"/></g>
+  <g transform="translate(1100,205)"><path class="k" d="M0-28L24-14L24 14L0 28L-24 14L-24-14Z"/><rect class="w" x="-9" y="-9" width="18" height="18" rx="3" fill-opacity=".9"/></g>
+  <circle class="m" cx="970" cy="230" r="16"/><circle class="ring" cx="970" cy="230" r="27" stroke-width="2"/>
+  <circle class="m" cx="970" cy="150" r="10"/>
+  <text class="t" x="70" y="150" font-size="74" font-weight="800" letter-spacing="-2">neojac-kubernetes</text>
+  <text class="s" x="74" y="200" font-size="27">A neojac app, as many pods.</text>
+  <text class="s" x="74" y="238" font-size="27">Jobs any pod can follow. Schedules that run once.</text>
+  <text class="s" x="74" y="276" font-size="27">Not one line of the app changes.</text>
+</svg>

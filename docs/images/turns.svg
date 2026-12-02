@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="A scheduled function every period: with three pods, one runs each turn, held by a Lease. When the pod holding the turns ends, another pod takes the next turn after the hold runs out">
+  <style>
+    .bg{fill:#fff}.lane{fill:#f2f6fa}.t{fill:#0f2a44}.s{fill:#4a6580}.run{fill:#326ce5}.gone{fill:#c9d6e3}.x{stroke:#c0392b;stroke-width:4}.tick{stroke:#8aa2b8;stroke-width:1.5;stroke-dasharray:4 5}.hold{fill:#2bb3a3;fill-opacity:.25}
+    @media (prefers-color-scheme: dark){.bg{fill:#0d1117}.lane{fill:#151d28}.t{fill:#e6edf3}.s{fill:#9fb3c8}.run{fill:#5b8def}.gone{fill:#2b3a4c}}
+    text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+  </style>
+  <rect class="bg" width="1200" height="360" rx="16"/>
+  <text class="t" x="40" y="48" font-size="24" font-weight="700">A scheduled function, every period, three pods</text>
+  <g font-size="16">
+    <rect class="lane" x="40" y="80" width="1120" height="56" rx="10"/><text class="t" x="60" y="114" font-weight="600">pod 1</text>
+    <rect class="lane" x="40" y="148" width="1120" height="56" rx="10"/><text class="t" x="60" y="182" font-weight="600">pod 2</text>
+    <rect class="lane" x="40" y="216" width="1120" height="56" rx="10"/><text class="t" x="60" y="250" font-weight="600">pod 3</text>
+  </g>
+  <g>
+    <line class="tick" x1="180" y1="70" x2="180" y2="290"/><line class="tick" x1="330" y1="70" x2="330" y2="290"/>
+    <line class="tick" x1="480" y1="70" x2="480" y2="290"/><line class="tick" x1="630" y1="70" x2="630" y2="290"/>
+    <line class="tick" x1="780" y1="70" x2="780" y2="290"/><line class="tick" x1="930" y1="70" x2="930" y2="290"/>
+    <line class="tick" x1="1080" y1="70" x2="1080" y2="290"/>
+  </g>
+  <rect class="run" x="182" y="94" width="70" height="28" rx="6"/>
+  <rect class="run" x="332" y="162" width="70" height="28" rx="6"/>
+  <rect class="run" x="482" y="94" width="70" height="28" rx="6"/>
+  <rect class="run" x="632" y="94" width="40" height="28" rx="6"/>
+  <line class="x" x1="666" y1="88" x2="690" y2="128"/><line class="x" x1="690" y1="88" x2="666" y2="128"/>
+  <rect class="gone" x="700" y="94" width="450" height="28" rx="6"/>
+  <rect class="hold" x="672" y="150" width="140" height="52" rx="6"/>
+  <rect class="run" x="814" y="230" width="70" height="28" rx="6"/>
+  <rect class="run" x="932" y="230" width="70" height="28" rx="6"/>
+  <rect class="run" x="1082" y="162" width="70" height="28" rx="6"/>
+  <text class="s" x="40" y="318" font-size="15">Each turn runs once. A pod claims it by writing the Lease with the version it read, so of two that try at once, one wins.</text>
+  <text class="s" x="40" y="342" font-size="15">Pod 1 ends in the middle of a turn; its hold (green) runs out, and pod 3 takes the next turn. A long turn renews its Lease, so no other pod starts it.</text>
+</svg>

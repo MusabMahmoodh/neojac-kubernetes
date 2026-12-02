@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-label="Pods of one Deployment each hold kubejobs and kubeschedule. They start Jobs and hold Leases through the Kubernetes API, and keep the graph, accounts, limits and files in Postgres through the neojac-postgres plugins">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>
+  <style>
+    .bg{fill:#fff}.box{fill:#f2f6fa;stroke:#c9d6e3}.app{fill:#fff;stroke:#c9d6e3}.plug{fill:#e3f6f3;stroke:#2bb3a3}.kplug{fill:#e6eefc;stroke:#326ce5}.k8s{fill:#326ce5}.pg{fill:#336791}.wt{fill:#fff}
+    .t{fill:#0f2a44}.s{fill:#4a6580}.ln{stroke:#326ce5;stroke-width:2.5;fill:none}.lp{stroke:#336791;stroke-width:2.5;fill:none}.ah{fill:#4a6580}.tbl{fill:#ffffff;fill-opacity:.16}
+    @media (prefers-color-scheme: dark){.bg{fill:#0d1117}.box{fill:#151d28;stroke:#2b3a4c}.app{fill:#0f1620;stroke:#2b3a4c}.plug{fill:#0f2e2b;stroke:#2bb3a3}.kplug{fill:#13213d;stroke:#5b8def}.t{fill:#e6edf3}.s{fill:#9fb3c8}.ln{stroke:#7fa7f0}.lp{stroke:#7fb2e5}.ah{fill:#9fb3c8}.k8s{fill:#2b56b8}.pg{fill:#2a5a85}}
+    text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+  </style>
+  <rect class="bg" width="1200" height="560" rx="16"/>
+  <text class="t" x="40" y="52" font-size="24" font-weight="700">How it fits</text>
+  <rect class="box" x="40" y="80" width="430" height="440" rx="14"/>
+  <text class="s" x="60" y="112" font-size="16">Pods of one Deployment, your modules unchanged</text>
+  <g transform="translate(60,130)"><rect class="app" width="390" height="112" rx="10"/><text class="t" x="18" y="34" font-size="18" font-weight="600">pod 1</text><rect class="kplug" x="18" y="52" width="108" height="34" rx="8"/><text class="t" x="32" y="75" font-size="14" font-weight="600">kubejobs</text><rect class="kplug" x="136" y="52" width="128" height="34" rx="8"/><text class="t" x="148" y="75" font-size="14" font-weight="600">kubeschedule</text><rect class="plug" x="274" y="52" width="98" height="34" rx="8"/><text class="t" x="290" y="75" font-size="14" font-weight="600">pg plugins</text></g>
+  <g transform="translate(60,256)"><rect class="app" width="390" height="112" rx="10"/><text class="t" x="18" y="34" font-size="18" font-weight="600">pod 2</text><rect class="kplug" x="18" y="52" width="108" height="34" rx="8"/><text class="t" x="32" y="75" font-size="14" font-weight="600">kubejobs</text><rect class="kplug" x="136" y="52" width="128" height="34" rx="8"/><text class="t" x="148" y="75" font-size="14" font-weight="600">kubeschedule</text><rect class="plug" x="274" y="52" width="98" height="34" rx="8"/><text class="t" x="290" y="75" font-size="14" font-weight="600">pg plugins</text></g>
+  <g transform="translate(60,382)"><rect class="app" width="390" height="112" rx="10"/><text class="t" x="18" y="34" font-size="18" font-weight="600">job pod</text><text class="s" x="18" y="62" font-size="14">the same program and environment,</text><text class="s" x="18" y="84" font-size="14">running one job, then gone</text></g>
+  <g transform="translate(600,90)">
+    <rect class="k8s" width="250" height="250" rx="14"/>
+    <text class="wt" x="22" y="40" font-size="19" font-weight="700">Kubernetes API</text>
+    <rect class="tbl" x="18" y="60" width="214" height="36" rx="7"/><text class="wt" x="32" y="84" font-size="15">Jobs, and their pods</text>
+    <rect class="tbl" x="18" y="104" width="214" height="36" rx="7"/><text class="wt" x="32" y="128" font-size="15">a job's input (ConfigMap)</text>
+    <rect class="tbl" x="18" y="148" width="214" height="36" rx="7"/><text class="wt" x="32" y="172" font-size="15">a job's notes (pod log)</text>
+    <rect class="tbl" x="18" y="192" width="214" height="36" rx="7"/><text class="wt" x="32" y="216" font-size="15">whose turn (Leases)</text>
+  </g>
+  <g transform="translate(900,90)">
+    <path class="pg" d="M0 30 C0 -8 260 -8 260 30 L260 400 C260 438 0 438 0 400 Z"/>
+    <ellipse cx="130" cy="30" rx="130" ry="26" fill="#ffffff" fill-opacity=".18"/>
+    <text class="wt" x="28" y="90" font-size="19" font-weight="700">Postgres</text>
+    <rect class="tbl" x="22" y="112" width="216" height="36" rx="7"/><text class="wt" x="36" y="136" font-size="15">the graph (pgstore)</text>
+    <rect class="tbl" x="22" y="158" width="216" height="36" rx="7"/><text class="wt" x="36" y="182" font-size="15">accounts (pgauth)</text>
+    <rect class="tbl" x="22" y="204" width="216" height="36" rx="7"/><text class="wt" x="36" y="228" font-size="15">limits (pglimits)</text>
+    <rect class="tbl" x="22" y="250" width="216" height="36" rx="7"/><text class="wt" x="36" y="274" font-size="15">files (pgfiles)</text>
+    <text class="wt" x="28" y="330" font-size="14" fill-opacity=".85">from neojac-postgres</text>
+  </g>
+  <path class="ln" d="M432 199 C520 199 520 170 596 170" marker-end="url(#a)"/>
+  <path class="ln" d="M432 325 C520 325 520 260 596 260" marker-end="url(#a)"/>
+  <path class="ln" d="M596 300 C540 300 520 430 452 430" marker-end="url(#a)"/>
+  <text class="s" x="610" y="380" font-size="14">a pod starts a Job; any pod reads its log</text>
+  <text class="s" x="610" y="402" font-size="14">a pod claims a turn by the Lease's version</text>
+  <path class="lp" d="M440 214 C540 214 540 450 640 450 L896 450" marker-end="url(#a)"/>
+  <path class="lp" d="M440 340 C520 340 540 466 640 466 L896 466" marker-end="url(#a)"/>
+  <text class="s" x="610" y="500" font-size="14">every pod reaches the same Postgres</text>
+</svg>
