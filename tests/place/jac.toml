@@ -1,0 +1,24 @@
+[project]
+name = "kubeplace"
+kind = "place"
+
+[packages]
+kubejobs = { path = "../../kubejobs" }
+kubeschedule = { path = "../../kubeschedule" }
+
+[provides]
+store = "sqlite"
+auth = "accounts"
+transport = "http"
+llm = "anthropic"
+jobs = "kubejobs"
+schedule = "kubeschedule"
+limits = "memory_limits"
+files = "local_files"
+mail = "smtp"
+
+[jobs.kubejobs]
+keep_seconds = 600
+
+[schedule.kubeschedule]
+hold_seconds = 15
