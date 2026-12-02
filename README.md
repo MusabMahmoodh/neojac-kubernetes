@@ -6,7 +6,7 @@
   <img alt="Kubernetes 1.31" src="https://img.shields.io/badge/Kubernetes-1.31-326ce5">
   <img alt="neojac 0.5.8" src="https://img.shields.io/badge/neojac-0.5.8-2bb3a3">
   <img alt="native and cpython" src="https://img.shields.io/badge/spaces-native%20%7C%20cpython-5a6b7d">
-  <img alt="status: not released" src="https://img.shields.io/badge/status-not%20released-e6a23c">
+  <a href="https://github.com/MusabMahmoodh/neojac-kubernetes/releases/tag/v0.1.0"><img alt="release" src="https://img.shields.io/badge/release-v0.1.0-326ce5"></a>
   <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-5a6b7d"></a>
 </p>
 
@@ -23,8 +23,8 @@ Deployment. **The app's modules do not change**: you pick the plugins where the 
 jobs and scheduled functions behave as they do on one machine, across every pod.
 
 > [!NOTE]
-> **Status: new, not released.** It has been tested as [below](#what-has-been-tested), on kind, not yet
-> on a cloud cluster. [Running an app on Kubernetes](docs/operations.md) says what each pod needs.
+> **Status: new.** Use a release by its tag. It has been tested as [below](#what-has-been-tested), on kind,
+> not yet on a cloud cluster. [Running an app on Kubernetes](docs/operations.md) says what each pod needs.
 >
 > This is a community project. It is not part of neojac and is not an official neojac plugin.
 
@@ -48,7 +48,8 @@ jobs and scheduled functions behave as they do on one machine, across every pod.
 
 ## Quick start
 
-neojac 0.5.8. A Git package is a whole repository, so the plugins are used from a checkout, by path.
+neojac 0.5.8. A Git package is a whole repository, so the plugins are used from a checkout of a release,
+by path: `git clone --branch v0.1.0 https://github.com/MusabMahmoodh/neojac-kubernetes`.
 
 **1. Name them in the app's `jac.toml`, or in a place:**
 
@@ -98,8 +99,8 @@ in Postgres (pgstore, `pgauth`, `pglimits`, `pgfiles`, from
 scheduled functions held by Leases. It finds neojac-postgres beside this checkout:
 
 ```sh
-git clone https://github.com/MusabMahmoodh/neojac-kubernetes
-git clone https://github.com/MusabMahmoodh/neojac-postgres
+git clone --branch v0.1.0 https://github.com/MusabMahmoodh/neojac-kubernetes
+git clone --branch v0.2.0 https://github.com/MusabMahmoodh/neojac-postgres
 neojac build web --place neojac-kubernetes/places/kubernetes
 ```
 
@@ -164,6 +165,11 @@ pods, native and cpython. The tests are in `tests/`.
 one pod with notes written on both, a file made on one pod read on the other, a limit of 3 counted
 across both, a job started on one pod followed from the other, a scheduled function once a turn, and all
 of it kept after every pod is replaced.
+
+A larger app, its source unchanged, built for the place and run as 2 pods: it answered as one process on
+neojac's standard plugins, status and body, signed out, signed in on either pod, and after every pod was
+replaced. Its scheduled function was held by one Lease, written again each turn, and taken by a new pod
+after the replacement.
 
 Each safeguard is also taken out in turn, to see that the test named for it fails: 9 of 9 were caught.
 
