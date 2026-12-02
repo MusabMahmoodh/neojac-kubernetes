@@ -50,6 +50,22 @@ schedule = "kubeschedule"
 `tests/place/jac.toml` is a whole place, and `tests/k8s/app.yaml` a Deployment with the service account
 and the rights it needs.
 
+## The Kubernetes place
+
+`places/kubernetes` provides everything an app shares across pods: the graph, accounts, limits and files
+in Postgres (from [neojac-postgres](https://github.com/MusabMahmoodh/neojac-postgres): pgstore, `pgauth`,
+`pglimits`, `pgfiles`), its jobs as Kubernetes Jobs and its scheduled functions held by Leases. It finds
+neojac-postgres beside this checkout:
+
+```sh
+git clone https://github.com/MusabMahmoodh/neojac-kubernetes
+git clone https://github.com/MusabMahmoodh/neojac-postgres
+neojac build web --place neojac-kubernetes/places/kubernetes
+```
+
+The pods need `DATABASE_URL` and the rights in [Running an app on Kubernetes](docs/operations.md). With
+Postgres alone and no Kubernetes, neojac-postgres's own `place/` serves several instances anywhere.
+
 ## Settings
 
 `[jobs.kubejobs]`, or `JAC_JOBS_<NAME>` where the app runs:
@@ -101,6 +117,11 @@ place in `tests/place` and run as 2 pods, as a native app and as a cpython app. 
 | A turn of 9 s with `hold_seconds = 6` is renewed: no other pod starts it | yes | yes |
 | The API server's certificate is checked against the CA; a write is never sent twice (a TLS server of the tests' own) | yes | |
 
+The Kubernetes place, on kind with 2 pods and Postgres 18.6 outside the cluster: an account made on one
+pod with notes written on both, a file made on one pod read on the other, a limit of 3 counted across
+both, a job started on one pod followed from the other, a scheduled function once a turn, and all of it
+kept after every pod is replaced.
+
 Each safeguard is also taken out in turn, to see that the test named for it fails: 9 of 9 were caught.
 
 **Not tested:** a real cluster (EKS, GKE, AKS or any other), more than 2 pods, a cluster whose API server
@@ -123,6 +144,7 @@ WORK=/tmp/kubetests-1 neojac run kubetests -- check cluster breaks
 | `check` | Formats, checks, the packages' own tests, and the test app checked for both hosts |
 | `cluster` (or `native`, `cpython`) | Makes a kind cluster (`CLUSTER`, `kubetests` unless set), builds the test app for the place in `tests/place`, runs it as 2 pods and tests jobs and scheduled functions, then deletes the cluster |
 | `breaks` | Takes out each safeguard in a copy and shows that the test named for it fails |
+| `place` | The Kubernetes place on kind, with a Postgres of its own (`PGBIN`, the directory of Postgres's programs) and neojac-postgres (`PGREPO`, its checkout) |
 
 `WORK` must not exist yet. Delete it when you are done.
 

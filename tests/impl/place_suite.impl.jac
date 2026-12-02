@@ -134,6 +134,7 @@ impl place_tests(w: Work, checks: Checks, port: int, pgbin: str, pgrepo: str) {
         while len(k.pods()) != 2 and time.time() - began < 180.0 {
             time.sleep(1.0);
         }
+        deployed = time.time();
         p = k.pods();
         checks.note(len(p) == 2, "the place: two pods run", str(p));
         t1 = Tunnel(k=k, pod=p[0], port=port + 1);
@@ -198,10 +199,11 @@ impl place_tests(w: Work, checks: Checks, port: int, pgbin: str, pgrepo: str) {
         );
         time.sleep(max(0.0, 30.0 - (time.time() - watched)));
         ticks = data_of(t1.ask("POST", "/__jac/call/web/api/ticks", {"args": {}}, ""));
+        turns = (time.time() - deployed) / 4.0;
         checks.note(
-            isinstance(ticks, int) and 6 <= ticks and ticks <= 9,
+            isinstance(ticks, int) and turns * 0.6 <= ticks and ticks <= turns + 2.0,
             "the place: a scheduled function every 4 s ran once a turn across both pods",
-            f"{ticks} runs in about 30 s",
+            f"{ticks} runs in {turns * 4.0:.0f} s, {turns:.1f} turns",
         );
         t1.close();
         t2.close();
