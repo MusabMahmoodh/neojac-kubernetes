@@ -42,7 +42,7 @@ test "a lease held for another function is refused" {
 test "a claim keeps the lease's version, so two pods can't both win" {
     now = 1764652800.0;
     body = claimed(lease_of("m.f", 0.0, False, 0.0, 30), "l", "m.f", "pod-b", now, 30);
-    assert body["metadata"]["resourceVersion"] == "7";
+    assert body["metadata"].get("resourceVersion", "") == "7";
     assert body["metadata"]["annotations"][RUNNING] == "1";
     assert float(body["metadata"]["annotations"][RAN]) == now;
     assert body["spec"]["holderIdentity"] == "pod-b";

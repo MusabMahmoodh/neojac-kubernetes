@@ -21,4 +21,4 @@ mail = "smtp"
 keep_seconds = 600
 
 [schedule.kubeschedule]
-hold_seconds = 15
+hold_seconds = 6

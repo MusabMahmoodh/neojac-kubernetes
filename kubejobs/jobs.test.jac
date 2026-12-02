@@ -63,7 +63,8 @@ test "a job may take another container and a time limit" {
 test "the input belongs to its job" {
     cm = input_body("j", "{\"a\": 1}", "uid-1");
     assert cm["data"][INPUT_FILE] == "{\"a\": 1}";
-    assert cm["metadata"]["ownerReferences"][0]["uid"] == "uid-1";
+    owners: list[any] = cm["metadata"].get("ownerReferences", []) or [];
+    assert len(owners) == 1 and owners[0].get("uid", "") == "uid-1", str(owners);
 }
 
 test "a log is read for the job's own lines, each once" {

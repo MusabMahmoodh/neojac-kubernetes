@@ -1,0 +1,3 @@
+[project]
+name = "kubetests"
+exclude = ["app/*", "place/*", "k8s/*"]
